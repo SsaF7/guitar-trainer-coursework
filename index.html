@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Гитарный тренажёр</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">Гитарный тренажёр</div>
+    <div class="seg" id="modeToggle" role="group" aria-label="Режим">
+      <button type="button" data-mode="practice" class="on">Практика</button>
+      <button type="button" data-mode="trainer">Переходы</button>
+    </div>
+    <div class="seg" id="displayToggle" role="group" aria-label="Как показывать аккорд">
+      <button type="button" data-display="diagram">Диаграмма</button>
+      <button type="button" data-display="name">Название</button>
+    </div>
+  </header>
+
+  <main class="stage" id="practiceStage">
+
+    <section class="chords" aria-label="Аккорды">
+      <div class="chord-current" id="chordCurrent"></div>
+      <div class="chord-next">
+        <div class="cap">Следующий</div>
+        <div class="next-body" id="chordNext"></div>
+        <div class="countdown" id="countdown">—</div>
+      </div>
+    </section>
+
+    <section class="pattern" aria-label="Схема боя">
+      <div class="pattern-head">
+        <span class="pattern-name" id="patternName"></span>
+        <span class="pattern-hint" id="patternHint"></span>
+      </div>
+      <div class="pattern-grid" id="patternGrid"></div>
+    </section>
+
+    <section class="prog-strip" id="progStrip" aria-label="Прогрессия"></section>
+
+  </main>
+
+  <main class="stage trainer-stage" id="trainerStage" hidden aria-label="Тренажёр переходов">
+
+    <section class="trainer-pair">
+      <div class="trainer-card" id="trainerCardA"></div>
+      <div class="trainer-mid">
+        <div class="trainer-count" id="trainerCount">0</div>
+        <div class="trainer-count-cap">смен</div>
+        <div class="trainer-timer" id="trainerTimer">60</div>
+        <div class="trainer-rate" id="trainerRate"></div>
+      </div>
+      <div class="trainer-card" id="trainerCardB"></div>
+    </section>
+
+    <button type="button" class="trainer-tap" id="trainerTap" disabled>
+      Сменил <span class="key-hint">пробел</span>
+    </button>
+
+    <div class="trainer-result" id="trainerResult" hidden></div>
+
+  </main>
+
+  <footer class="transport" id="practiceTransport">
+    <div class="row main-row">
+      <button type="button" class="play" id="playBtn" aria-label="Старт">
+        <span class="icon" id="playIcon">▶</span>
+        <span class="txt" id="playTxt">Старт</span>
+      </button>
+
+      <div class="ctrl bpm">
+        <button type="button" class="step-btn" id="bpmDown" aria-label="Медленнее">−</button>
+        <div class="bpm-val"><output id="bpmVal">90</output><span>BPM</span></div>
+        <button type="button" class="step-btn" id="bpmUp" aria-label="Быстрее">+</button>
+        <input type="range" id="bpmSlider" min="40" max="220" step="1" value="90" aria-label="Темп">
+      </div>
+
+      <label class="ctrl">
+        <span class="cap">Бой</span>
+        <select id="patternSelect"></select>
+      </label>
+
+      <label class="ctrl narrow">
+        <span class="cap">Тактов на аккорд</span>
+        <input type="number" id="barsInput" min="1" max="16" value="2">
+      </label>
+
+      <button type="button" class="ghost" id="setupBtn" aria-expanded="false">Настройка ▾</button>
+    </div>
+
+    <div class="row setup-row" id="setupRow" hidden>
+      <label class="ctrl grow">
+        <span class="cap">Прогрессия <em>(через пробел, «Am:2» — два такта)</em></span>
+        <div class="prog-input">
+          <input type="text" id="progInput" spellcheck="false" placeholder="Am Dm E Am">
+          <button type="button" class="ghost" id="pickerBtn">Выбрать аккорд</button>
+        </div>
+        <div class="prog-error" id="progError" hidden></div>
+      </label>
+
+      <label class="ctrl">
+        <span class="cap">Готовые связки</span>
+        <select id="presetSelect"></select>
+      </label>
+
+      <div class="ctrl toggles">
+        <label><input type="checkbox" id="optStrum"> Щелчок на каждый удар</label>
+        <label><input type="checkbox" id="optCountIn"> Отсчёт такта перед стартом</label>
+        <label><input type="checkbox" id="optFingers" checked> Номера пальцев</label>
+      </div>
+    </div>
+  </footer>
+
+  <footer class="transport" id="trainerTransport" hidden>
+    <div class="row main-row">
+      <button type="button" class="play" id="trainerStartBtn" aria-label="Старт">
+        <span class="icon" id="trainerStartIcon">▶</span>
+        <span class="txt" id="trainerStartTxt">Старт</span>
+      </button>
+
+      <label class="ctrl">
+        <span class="cap">Длительность</span>
+        <select id="trainerDuration">
+          <option value="30">30 сек</option>
+          <option value="60" selected>60 сек</option>
+          <option value="90">90 сек</option>
+        </select>
+      </label>
+
+      <label class="ctrl">
+        <span class="cap">Аккорд A</span>
+        <select id="trainerChordASelect"></select>
+      </label>
+
+      <label class="ctrl">
+        <span class="cap">Аккорд B</span>
+        <select id="trainerChordBSelect"></select>
+      </label>
+
+      <button type="button" class="ghost" id="trainerRandomBtn">Случайная пара</button>
+
+      <div class="ctrl trainer-best-wrap">
+        <span class="cap">Рекорд для этой пары</span>
+        <output id="trainerBest">—</output>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<div class="modal" id="picker" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <input type="search" id="pickerSearch" placeholder="Поиск: Am, F#m, Cmaj7…" spellcheck="false">
+      <button type="button" class="ghost" id="pickerClose">Закрыть</button>
+    </div>
+    <div class="modal-body" id="pickerBody"></div>
+    <div class="modal-foot">Клик по аккорду добавляет его в конец прогрессии.</div>
+  </div>
+</div>
+
+<script src="js/chords.js"></script>
+<script src="js/patterns.js"></script>
+<script src="js/diagram.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
